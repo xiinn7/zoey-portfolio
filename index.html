@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zoey Huang — Design Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#3BBFB2;--tl:#C6EEE9;--sky:#5AAEE8;--sl:#C8E5F8;
+  --yel:#F7C948;--yp:#FEF8E2;
+  --ink:#1C2B35;--i2:#5A7080;--i3:#9BB5C0;
+  --bg:#F8FDFD;--bg2:#EEF8F7;--ed:#FF6B35;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);font-family:'Noto Sans TC',sans-serif;color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:0 1.5rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0 .9rem;
+  border-bottom:2px solid var(--tl);position:sticky;top:0;background:var(--bg);z-index:50;gap:1rem}
+.nlogo{display:flex;align-items:center;gap:9px;font-family:'Nunito',sans-serif;font-size:14px;
+  font-weight:800;color:var(--teal);text-decoration:none;flex-shrink:0}
+.ndot{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--sky));
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:800}
+.nlinks{display:flex;gap:1.2rem;align-items:center}
+.nlinks a{font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--i2);text-decoration:none;transition:color .2s}
+.nlinks a:hover{color:var(--teal)}
+#etoggle{background:var(--ed);color:#fff;font-family:'Nunito',sans-serif;font-size:11px;
+  font-weight:800;padding:6px 14px;border-radius:20px;border:none;cursor:pointer}
+#etoggle.on{background:#1a2a35}
+.hero{padding:2.5rem 0 1.8rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.htag{display:inline-flex;align-items:center;gap:7px;background:var(--yp);font-family:'Nunito',sans-serif;
+  font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#b8911a;
+  padding:5px 14px 5px 10px;border-radius:20px;margin-bottom:.9rem}
+.hdot{width:8px;height:8px;border-radius:50%;background:var(--yel);flex-shrink:0}
+.hname{font-family:'Nunito',sans-serif;font-size:clamp(26px,4.2vw,50px);font-weight:800;
+  line-height:1.1;color:var(--ink);letter-spacing:-.02em}
+.hname .ac{color:var(--teal)}
+.hsub{font-size:13px;font-weight:300;color:var(--i2);line-height:1.85;margin-top:.7rem;max-width:340px}
+.hcats{display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+.hcat{font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;padding:5px 14px;border-radius:20px;white-space:nowrap}
+.ct{background:var(--tl);color:#1a8c80}.cs{background:var(--sl);color:#1a6aaa}
+.cg{background:#CDEEDD;color:#1a7a4a}.cy{background:var(--yp);color:#8a6800}
+.cp{background:#E8E5F8;color:#4a47a3}.cv{background:#E0F0FF;color:#1a5a8a}
+.slabel{display:flex;align-items:center;gap:12px;padding:1.8rem 0 .8rem}
+.sline{flex:1;height:1.5px;background:var(--tl)}
+.stext{font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--teal);white-space:nowrap}
+/* ROW */
+.rwrap{margin-bottom:8px;position:relative}
+.rflex{display:flex;gap:8px;width:100%}
+@media(min-width:601px){.rflex{overflow:hidden}.ri{flex:1 1 0;min-width:50px}}
+@media(max-width:600px){
+  .rflex{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .rflex::-webkit-scrollbar{height:3px}
+  .rflex::-webkit-scrollbar-thumb{background:var(--tl);border-radius:2px}
+  .ri{flex:0 0 auto}
+  .ri.portrait{width:55vw}.ri.landscape{width:75vw}.ri.wide{width:88vw}
+}
+.ri{overflow:hidden;border-radius:11px;cursor:pointer;background:var(--tl);position:relative}
+.ri img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .4s cubic-bezier(.25,.46,.45,.94)}
+.ri:hover img{transform:scale(1.04)}
+.ov{position:absolute;inset:0;
+  background:linear-gradient(150deg,rgba(59,191,178,.88),rgba(28,43,53,.92));
+  opacity:0;transition:opacity .3s;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:.9rem;border-radius:11px;pointer-events:none}
+.ri:hover .ov{opacity:1}
+.ot{font-size:13px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:3px}
+.og{display:inline-block;background:rgba(255,255,255,.2);font-family:'Nunito',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;padding:2px 8px;border-radius:8px}
+/* VIDEO */
+.vi{cursor:pointer}
+.vthumb{width:100%;height:100%;background-size:cover;background-position:center;
+  position:relative;border-radius:11px;overflow:hidden}
+.vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;color:rgba(255,255,255,.9);background:rgba(0,0,0,.25);transition:background .2s}
+.vi:hover .vplay{background:rgba(0,0,0,.45)}
+/* IMAGE LIGHTBOX - no zoom, just display */
+#lb{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);
+  backdrop-filter:blur(4px);align-items:center;justify-content:center}
+#lb.open{display:flex}
+#lb-inner{position:relative;max-width:92vw;max-height:92vh;display:flex;
+  align-items:center;justify-content:center}
+#lbimg{max-width:92vw;max-height:92vh;object-fit:contain;border-radius:8px;display:block}
+/* VIDEO LIGHTBOX */
+#vlb{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);
+  backdrop-filter:blur(4px);align-items:center;justify-content:center}
+#vlb.open{display:flex}
+#vlbframe{width:min(900px,94vw);height:min(506px,53vw);border:none;border-radius:10px}
+/* Shared close button */
+.lb-close{position:fixed;top:18px;right:22px;width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);color:#fff;
+  font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1001}
+.lb-close:hover{background:rgba(255,255,255,.3)}
+/* ABOUT */
+.about{background:var(--bg2);border-radius:20px;padding:2rem 1.8rem;margin:.5rem 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.atitle{font-family:'Nunito',sans-serif;font-size:22px;font-weight:800;line-height:1.25;
+  color:var(--ink);margin-bottom:.7rem}
+.atitle .ac{color:var(--teal)}
+.abody{font-size:13px;font-weight:300;color:var(--i2);line-height:1.95}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat{background:#fff;border-radius:12px;padding:.8rem;text-align:center;border:1.5px solid var(--tl)}
+.stn{font-family:'Nunito',sans-serif;font-size:30px;font-weight:800;line-height:1;color:var(--teal)}
+.stu{font-size:12px;font-weight:800;color:var(--teal)}
+.stl{font-size:11px;font-weight:300;color:var(--i3);margin-top:3px}
+.cta{background:linear-gradient(120deg,var(--teal),var(--sky));border-radius:20px;
+  padding:2rem 2.2rem;margin:.5rem 0;display:flex;justify-content:space-between;
+  align-items:center;gap:1.5rem;flex-wrap:wrap}
+.ctat{font-family:'Nunito',sans-serif;font-size:19px;font-weight:800;color:#fff;line-height:1.35}
+.ctat small{display:block;font-size:11px;font-weight:400;opacity:.8;margin-bottom:3px;font-family:'Noto Sans TC',sans-serif}
+.ctab{background:#fff;color:var(--teal);font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;
+  padding:10px 24px;border-radius:30px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+footer{border-top:1.5px solid var(--tl);padding:1.2rem 0 1.6rem;display:flex;
+  justify-content:space-between;align-items:center;margin-top:.5rem;flex-wrap:wrap;gap:.8rem}
+.fc{font-family:'Nunito',sans-serif;font-size:11px;color:var(--i3)}
+.fsns{display:flex;gap:1.2rem}
+.fsns a{font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;color:var(--i2);text-decoration:none}
+.fsns a:hover{color:var(--teal)}
+/* EDIT */
+#epanel{display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:#1C2B35;color:#fff;padding:10px 20px;font-family:'Nunito',sans-serif;
+  font-size:12px;align-items:center;gap:10px;flex-wrap:wrap}
+#epanel.show{display:flex}
+#epanel button{background:rgba(255,255,255,.12);border:none;color:#fff;padding:5px 12px;
+  border-radius:8px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:11px;font-weight:700}
+#epanel button:hover:not(:disabled){background:rgba(255,255,255,.25)}
+#epanel button:disabled{opacity:.3;cursor:default}
+.ephint{opacity:.5;font-size:10px}
+body.ed [contenteditable]{background:rgba(255,107,53,.07);cursor:text;outline:none;border-radius:3px}
+body.ed [contenteditable]:focus{background:rgba(255,107,53,.14);outline:none}
+/* Row drag */
+.rwrap{transition:opacity .2s}
+.rwrap.drag-over{outline:2px dashed var(--ed);outline-offset:2px}
+.row-handle{display:none;position:absolute;left:-28px;top:50%;transform:translateY(-50%);
+  width:22px;height:44px;border-radius:6px;background:var(--ed);color:#fff;
+  cursor:ns-resize;z-index:10;align-items:center;justify-content:center;
+  font-size:14px;user-select:none}
+body.ed .row-handle{display:flex}
+/* height handle */
+.hhandle{display:none;position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);
+  width:72px;height:20px;border-radius:10px;background:var(--ed);color:#fff;
+  font-family:'Nunito',sans-serif;font-size:10px;font-weight:800;cursor:ns-resize;
+  z-index:10;align-items:center;justify-content:center;user-select:none;white-space:nowrap}
+body.ed .hhandle{display:flex}
+/* edit overlay */
+.eov{display:none;position:absolute;inset:0;z-index:6;border-radius:11px;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  background:rgba(28,43,53,.55)}
+body.ed .eov{display:flex}
+.eov button{background:rgba(255,255,255,.93);border:none;border-radius:7px;
+  font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;padding:5px 11px;
+  cursor:pointer;color:var(--ink);white-space:nowrap}
+.eov button:hover{color:var(--ed)}
+.dh{background:var(--ed);color:#fff;cursor:grab;border-radius:7px;
+  font-size:11px;padding:4px 12px;font-family:'Nunito',sans-serif;font-weight:800;border:none}
+.dh:active{cursor:grabbing}
+.add-sec-btn{display:none;width:100%;margin:4px 0 14px;padding:8px;border-radius:10px;
+  border:2px dashed rgba(255,107,53,.4);background:transparent;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:var(--ed)}
+.add-sec-btn:hover{background:rgba(255,107,53,.06)}
+body.ed .add-sec-btn{display:block}
+/* ADD MODAL */
+#addmodal{display:none;position:fixed;inset:0;z-index:3000;
+  background:rgba(0,0,0,.6);align-items:flex-start;justify-content:center;padding-top:40px}
+#addmodal.open{display:flex}
+.abox{background:#fff;border-radius:16px;padding:1.5rem;width:min(580px,92vw);
+  max-height:82vh;overflow-y:auto}
+.abox h3{font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;margin-bottom:1rem;color:var(--ink)}
+.atabs{display:flex;margin-bottom:1rem;border-radius:10px;overflow:hidden;border:1.5px solid var(--tl)}
+.atab{flex:1;padding:7px;background:#fff;border:none;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:var(--i2)}
+.atab.on{background:var(--teal);color:#fff}
+.atab-panel{display:none}.atab-panel.on{display:block}
+.agrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:280px;overflow-y:auto;margin-bottom:10px}
+.athumb{border:2px solid transparent;border-radius:7px;cursor:pointer;overflow:hidden;aspect-ratio:1;background:#f0f0f0}
+.athumb img{width:100%;height:100%;object-fit:cover;display:block}
+.athumb.sel{border-color:var(--ed)}
+#dropzone{border:2px dashed var(--tl);border-radius:12px;padding:2rem;text-align:center;
+  cursor:pointer;color:var(--i2);font-size:13px;margin-bottom:12px}
+#dropzone:hover,#dropzone.over{border-color:var(--ed);background:rgba(255,107,53,.04)}
+#dropzone .dz-icon{font-size:2rem;margin-bottom:.4rem}
+#uploadPreview{display:none;margin-bottom:12px;text-align:center}
+#uploadPreview img{max-height:160px;max-width:100%;border-radius:8px;border:2px solid var(--teal)}
+#uploadPreview p{font-size:12px;color:var(--i2);margin-top:4px}
+#fileInput{display:none}
+.afield{width:100%;border:1.5px solid var(--tl);border-radius:8px;padding:7px 10px;
+  font-size:13px;margin-bottom:8px;font-family:'Noto Sans TC',sans-serif;color:var(--ink)}
+.afield:focus{outline:none;border-color:var(--teal)}
+.abtns{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.abtns button{font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;
+  padding:8px 18px;border-radius:10px;border:none;cursor:pointer}
+.aok{background:var(--teal);color:#fff}.acancel{background:#eee;color:var(--ink)}
+@media(max-width:680px){
+  .about{grid-template-columns:1fr}
+  .hcats{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
+  .nlinks{gap:.7rem}
+  .agrid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div id="vlb">
+  <button class="lb-close" onclick="closeVideoLB()">✕</button>
+  <iframe id="vlbframe" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+</div>
+<div id="lb">
+  <button class="lb-close" onclick="closeLB()">✕</button>
+  <div id="lb-inner"><img id="lbimg" src="" alt=""></div>
+</div>
+
+<div id="addmodal">
+  <div class="abox">
+    <h3 id="amodalTitle">新增作品</h3>
+    <div class="atabs">
+      <button class="atab on" onclick="switchTab('existing')">從現有圖片選取</button>
+      <button class="atab"    onclick="switchTab('upload')">上傳新圖片</button>
+    </div>
+    <div class="atab-panel on" id="tab-existing">
+      <div class="agrid" id="athumbgrid"></div>
+      <p id="anone" style="display:none;font-size:12px;color:#888">所有圖片已在作品集中。</p>
+    </div>
+    <div class="atab-panel" id="tab-upload">
+      <div id="dropzone" onclick="document.getElementById('fileInput').click()"
+           ondragover="event.preventDefault();this.classList.add('over')"
+           ondragleave="this.classList.remove('over')"
+           ondrop="handleDrop(event)">
+        <div class="dz-icon">🖼️</div>
+        <div>點擊選擇圖片，或將圖片拖曳到此處</div>
+        <div style="font-size:11px;margin-top:4px;opacity:.6">PNG 自動轉為白底 JPEG</div>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" onchange="handleFileSelect(this.files)">
+      <div id="uploadPreview"><img id="previewImg" src="" alt=""><p id="previewName"></p></div>
+    </div>
+    <input class="afield" type="text" id="anewTitle" placeholder="作品標題（必填）">
+    <input class="afield" type="text" id="anewTag"   placeholder="標籤，例：排版設計">
+    <div class="abtns">
+      <button class="acancel" onclick="closeAddModal()">取消</button>
+      <button class="aok"     onclick="confirmAdd()">新增</button>
+    </div>
+  </div>
+</div>
+
+<div id="epanel">
+  <span>✏️ 編輯模式</span>
+  <span class="ephint">⬛ 左側橘條拖曳整排 · ⠿ 拖曳單張 · 橘色把手調整列高 · 點文字修改</span>
+  <button id="undoBtn" onclick="undo()" disabled>↩ 上一步</button>
+  <button id="redoBtn" onclick="redo()" disabled>↪ 下一步</button>
+  <button onclick="doExport()">💾 匯出 HTML</button>
+</div>
+
+<div class="wrap">
+  <nav>
+    <a class="nlogo" href="#"><div class="ndot">Z</div>
+      <span contenteditable="false" id="navname">Zoey Huang — Design Portfolio</span>
+    </a>
+    <div class="nlinks">
+      <a href="#works">Works</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button id="etoggle" onclick="toggleEdit()">✏️ 編輯</button>
+    </div>
+  </nav>
+
+  <div class="hero" id="works">
+    <div>
+      <div class="htag"><span class="hdot"></span>
+        <span contenteditable="false" id="htagtxt">平面設計 · 品牌視覺</span>
+      </div>
+      <h1 class="hname" contenteditable="false" id="htitle">Zoey Huang<br><span class="ac">Design Portfolio</span></h1>
+      <p class="hsub" contenteditable="false" id="hsub">專注於兒童教育品牌、活動視覺與整體形象設計，<br>用色彩與排版述說每個品牌的故事。</p>
+    </div>
+    <div class="hcats">
+      <span class="hcat ct" contenteditable="false">Logo 設計</span>
+      <span class="hcat cs" contenteditable="false">活動文宣</span>
+      <span class="hcat cg" contenteditable="false">排版設計</span>
+      <span class="hcat cy" contenteditable="false">名片設計</span>
+      <span class="hcat cp" contenteditable="false">招牌設計</span>
+      <span class="hcat cv" contenteditable="false">Video Design</span>
+    </div>
+  </div>
+
+  <div id="proot"></div>
+
+  <div class="slabel" id="about">
+    <div class="sline"></div><span class="stext">About</span><div class="sline"></div>
+  </div>
+  <div class="about">
+    <div>
+      <h2 class="atitle" contenteditable="false">用設計<br><span class="ac">傳遞心的溫度</span></h2>
+      <p class="abody" contenteditable="false">台中在地平面設計師，專注服務教育品牌、親子機構與文化活動。從Logo、品牌識別到整套活動視覺，相信每一個設計都應該讓人感受到溫度與用心。<br><br>長期服務巧奇小學堂、人人創學等教育單位，累積豐富的品牌整合經驗。</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stn" contenteditable="false">20<span class="stu">+</span></div><div class="stl" contenteditable="false">品牌專案</div></div>
+      <div class="stat"><div class="stn" contenteditable="false">50<span class="stu">+</span></div><div class="stl" contenteditable="false">活動文宣</div></div>
+      <div class="stat"><div class="stn" contenteditable="false">8<span class="stu">年</span></div><div class="stl" contenteditable="false">設計經驗</div></div>
+      <div class="stat"><div class="stn" contenteditable="false">3<span class="stu">獎</span></div><div class="stl" contenteditable="false">設計獎項</div></div>
+    </div>
+  </div>
+  <div id="contact" class="cta" style="margin-top:10px">
+    <div class="ctat">
+      <small contenteditable="false">Ready to work together?</small>
+      <span contenteditable="false">一起做出讓人心動的設計！</span>
+    </div>
+    <a class="ctab" href="mailto:your@email.com" contenteditable="false">聯絡我</a>
+  </div>
+  <footer>
+    <span class="fc" contenteditable="false">© 2025 Zoey Huang — Design Portfolio · 台中</span>
+    <div class="fsns">
+      <a href="#" contenteditable="false">Instagram</a>
+      <a href="#" contenteditable="false">Behance</a>
+      <a href="#" contenteditable="false">LINE</a>
+    </div>
+  </footer>
+</div>
+<script src="script.js"></script>
+<!-- <script>
+
+
+
+</script> -->
+</body>
+</html>
+
